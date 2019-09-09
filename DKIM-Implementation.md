@@ -20,6 +20,7 @@ The information needed to sign the email:
 * The private key
 * The signing algorithm
 * The selected email headers to sign
+* The email body
 * The domain site where the public key can be found
 * The selector used to query the public key
 
@@ -31,8 +32,8 @@ The information needed to sign the email:
 As a SMTP client, `vertx-mail-client` will provide a way to sign the email. The signing process should be performed indirectly as long as user specify sufficient information.
 
 So, the proposed changes in `vertx-mail-client` are:
-* Introduce another DKIM configuration to `MailConfig`
-* 
+* Introduce DKIM configuration to `MailConfig`, called: `DKIMOptions` and `enableDKIM`
+* As long as `enableDKIM` is `true` and `DKIMOptions` contains correct configurations like valid private key, sdid, selector etc, the created `MailClient` will generate the `DKIM-Signature` email header for each `MailClient.sendMail` call.
 
 ## How to test it
 * TODO
