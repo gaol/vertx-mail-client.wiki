@@ -33,10 +33,17 @@ As a SMTP client, `vertx-mail-client` will provide a way to sign the email. The 
 
 So, the proposed changes in `vertx-mail-client` are:
 * Introduce DKIM configuration to `MailConfig`, called: `DKIMOptions` and `enableDKIM`
-* As long as `enableDKIM` is `true` and `DKIMOptions` contains correct configurations like valid private key, sdid, selector etc, the created `MailClient` will generate the `DKIM-Signature` email header for each `MailClient.sendMail` call.
+* As long as `enableDKIM` is `true` and `DKIMOptions` contains correct configurations like valid private key, sdid, selector etc, the created `MailClient`s will generate the `DKIM-Signature` email header for each `MailClient.sendMail` call.
+
+## Email with large attachment
+* Now `vertx-mail-client` supports ReadStream for the attachment which may be a large one.
+* To calculate the body hash, the stream will be going through twice.
+   * If the ReadStream is a AsyncFile, we may going through again
+   * If the content is small, we may cache it in memory for second going through
+   * If the ReadStream is a non-reset type like a http response or something, it should be good to provide a way to redirect the ReadStream to current local, then delete it after calculation, but this has risks of information leaks in case of deletion failure.
 
 ## How to test it
-* TODO
+* Add [james-dkim](https://james.apache.org/jdkim/main/index.html) as test scope dependency for the test.
 
 ## References:
 * Issue: https://github.com/vert-x3/vertx-mail-client/issues/102
