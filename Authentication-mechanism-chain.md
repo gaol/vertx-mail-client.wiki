@@ -35,3 +35,4 @@ When all authentication methods failed, the whole authentication process failed.
 
 
 Issue: https://github.com/vert-x3/vertx-mail-client/issues/124
+Feature branch: https://github.com/gaol/vertx-mail-client/tree/authentications-chain
