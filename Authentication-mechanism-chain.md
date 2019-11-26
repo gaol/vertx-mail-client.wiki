@@ -32,7 +32,5 @@ If the default one failed afterwards, the mail client should try again from the 
 
 When all authentication methods failed, the whole authentication process failed. Any authentication succeeded, the whole authentication process succeeds, and it goes to next phase to send the mail.
 
-
-
-Issue: https://github.com/vert-x3/vertx-mail-client/issues/124
-Feature branch: https://github.com/gaol/vertx-mail-client/tree/authentications-chain
+* Issue: https://github.com/vert-x3/vertx-mail-client/issues/124
+* Work branch: https://github.com/gaol/vertx-mail-client/tree/authentications-chain
