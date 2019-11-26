@@ -11,7 +11,7 @@ We can try to switch to next authentication mechanism in the preference allowed 
 
 ### Preferred order of the authentication mechanisms
 
-The supported authentication mechanisms by vertx-mail-client are(in security order):
+The supported authentication mechanisms(also called auth method in this client) by vertx-mail-client are(in security order):
    * XOAUTH2
    * DIGEST-MD5
    * CRAM-SHA256
@@ -20,11 +20,13 @@ The supported authentication mechanisms by vertx-mail-client are(in security ord
    * LOGIN
    * PLAIN
 
+Users can specify required auth methods by `MailConfig.setAuthMethods()`, anything unknown/unsupported in the specified list are just ignored with a warning level logging message. Empty authentication mechanisms means all.
+
 The real authentication mechanisms for a specific SMTP server are the intersection between the above list and the SMTP server's auth capabilities after `EHLO` response.
 
-### Remember the last successful authentication mechanism
+### Remember successful authentication mechanism
 
-The successful authentication mechanism in the list should act as default in next call on the same `MailClient` instance
+The first successful authentication mechanism in the list should act as default in next call for the same SMTP server.
 
 If the default one failed afterwards, the mail client should try again from the first one in the preference allowed list.
 
