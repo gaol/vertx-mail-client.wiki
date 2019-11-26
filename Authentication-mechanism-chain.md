@@ -20,7 +20,7 @@ The supported authentication mechanisms(also called auth method in this client) 
    * LOGIN
    * PLAIN
 
-Users can specify required auth methods by `MailConfig.setAuthMethods()`, anything unknown/unsupported in the specified list are just ignored with a warning level logging message. Empty authentication mechanisms means all.
+Users can specify required auth methods by `MailConfig.setAuthMethods()`, anything unknown/unsupported in the specified list are just ignored. Empty authentication mechanisms means it accepts all SMTP server's auth capabilities.
 
 The real authentication mechanisms for a specific SMTP server are the intersection between the above list and the SMTP server's auth capabilities after `EHLO` response.
 
