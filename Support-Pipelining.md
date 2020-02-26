@@ -7,10 +7,9 @@ Most of the SMTP servers support Pipelining, it would be good if we support this
 ## Considerations
 
 * Checking if SMTP server supports `Pipelining` by identifying `PIPELINING` keyword in the `EHLO` response.
-* If SMTP server support `Pipelining`, the client will group the `MAIL FROM` and all `RCPT TO` commands together with the `DATA` into one unit, and the client will send this unit in one call waiting for a response to each individual command.
+* If SMTP server support `Pipelining`, the client will group the `MAIL FROM` and all `RCPT TO` commands together with the `DATA` into one unit, and the client will send this unit in one call without waiting for a response to each individual command.
 * If none of recipients is accepted and server responds `3xx` code for the `DATA` command, client should send a dot `.` then close the mail transaction.
 * If none of recipients is accepted and server responds `5xx` code for the `DATA` command, client should just close the mail transaction
-* 
 
 ## Configurations in vertx-mail-client
 
